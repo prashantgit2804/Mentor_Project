@@ -1,0 +1,30 @@
+
+  {% extends 'mheader.html' %}
+  {% load static %}
+  {% block content %}
+
+{% for i in course %}
+    <div class="container">
+        
+        <div class="row">
+
+          <div class="col-lg-4 col-md-6 d-flex align-items-stretch" data-aos="zoom-in" data-aos-delay="100">
+            <div class="course-item">
+              <a href="{% url 'cdetails' pk=i.pk %}"><img src="{{i.cimage.url}}" class="img-fluid" alt="..."></a>
+              <div class="course-content">
+                <div class="d-flex justify-content-between align-items-center mb-3">
+                  <p class="category">Web Development</p>
+                  <p class="price">{{i.cprice}}</p>
+                </div>
+
+                <h3><a href="course-details.html">{{i.cname}}</a></h3>
+                <p class="description">{{i.desc}}</p>
+                <div class="trainer d-flex justify-content-between align-items-center">
+                 
+                </div>
+              </div>
+            </div>
+            
+        </div> <!-- End Course Item-->
+          {% endfor %}
+      {% endblock %}
